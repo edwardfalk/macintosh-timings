@@ -1,0 +1,58 @@
+# For more options and information see
+# http://rptl.io/configtxt
+
+# Uncomment some or all of these to enable the optional hardware interfaces
+#dtparam=i2c_arm=on
+#dtparam=i2s=on
+#dtparam=spi=on
+
+# Enable audio (loads snd_bcm2835)
+dtparam=audio=off
+
+# Automatically load overlays for detected cameras
+camera_auto_detect=0
+
+# Automatically load overlays for detected DSI displays
+display_auto_detect=0
+
+# Automatically load initramfs files, if found
+auto_initramfs=1
+
+# Enable DRM VC4 V3D driver (This should be active by default in Bookworm, but uncommenting ensures it)
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2 
+#Increase max framebuffers slightly for stability
+
+# Run in 64-bit mode
+arm_64bit=1
+
+# Disable compensation for displays with overscan
+disable_overscan=1
+
+# Run as fast as firmware / board allows
+arm_boost=1
+
+[all]
+# Disable legacy settings that conflict with KMS
+# enable_dpi_lcd=1
+# display_default_lcd=1
+# dpi_group=2
+# dpi_mode=87
+# dpi_output_format=0x7f216
+# dpi_timings=512 0 14 178 0 342 0 0 4 24 0 0 0 60 0 15667200 1
+
+# legacy framebuffer settings (optional to comment out, but good practice)
+# framebuffer_width=512
+# framebuffer_height=342
+# BEGIN classic-crt-dpi-block
+disable_fw_kms_setup=1
+dtoverlay=vc4-kms-v3d
+dtoverlay=classic-crt-dpi
+# Force turbo to stabilize DPI pixel clock (prevents wavy/jittery image)
+force_turbo=1
+# Ensure core frequency is high enough for DPI
+core_freq_min=500
+
+# Keep HDMI enabled for secondary debugging head
+hdmi_force_hotplug=1
+# END classic-crt-dpi-block

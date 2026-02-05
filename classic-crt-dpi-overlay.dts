@@ -1,0 +1,72 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		target = <&rp1_dpi>;
+
+		__overlay__ {
+			status = "okay";
+			pinctrl-names = "default";
+			pinctrl-0 = <&rp1_dpi_16bit_gpio0>;
+			assigned-clock-rates = <15667200>;
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					classic_crt_dpi_out: endpoint {
+						remote-endpoint = <&classic_crt_panel_in>;
+					};
+				};
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/";
+
+		__overlay__ {
+			panel: classic_crt_panel {
+				compatible = "panel-dpi";
+				width-mm = <154>;
+				height-mm = <83>;
+				/* Y8 grayscale (0x2001) - 50% less bandwidth than RGB565 (0x1017) */
+				bus-format = <0x2001>;
+				rotation = <0>;
+
+				panel-timing {
+					clock-frequency = <15667200>;
+					hactive = <512>;
+					hfront-porch = <15>;
+					hsync-len = <178>;
+					hback-porch = <2>;
+					hsync-active = <0>;
+					vactive = <342>;
+					vfront-porch = <1>;
+					vsync-len = <4>;
+					vback-porch = <24>;
+					vsync-active = <0>;
+					de-active = <1>;
+					pixelclk-active = <1>;
+				};
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+						classic_crt_panel_in: endpoint {
+							remote-endpoint = <&classic_crt_dpi_out>;
+						};
+					};
+				};
+			};
+		};
+	};
+};
